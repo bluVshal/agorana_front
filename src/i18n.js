@@ -4,7 +4,7 @@ import { initReactI18next } from 'react-i18next'
 const en = {
   demo: 'Demo: Astrale Soft is a fictional company. Use made-up details only. Everything is deleted every night.',
   loading: 'Loading…', retry: 'Try again', close: 'Close', save: 'Save', cancel: 'Cancel', saved: 'Saved.',
-  nav: { home: 'Home', leave: 'My leave', team: 'Team', rules: 'Company rules', approvals: 'Approvals', staff: 'Staff', activity: 'Activity' },
+  nav: { home: 'Home', leave: 'My leave', team: 'Team', rules: 'Company rules', assistant: 'Assistant', approvals: 'Approvals', staff: 'Staff', activity: 'Activity' },
   role: { employee: 'Employee', manager: 'Manager', hr: 'HR', viewAs: 'View as' },
   start: {
     title: 'A simple HR app for a small company', intro: 'Choose who you want to be. You get your own private copy of the company, and you can change person at any time.',
@@ -24,9 +24,16 @@ const en = {
   approvals: { none: 'Nothing to decide. All done!', approve: 'Approve', refuse: 'Refuse', comment: 'Comment (optional)', left: 'Days left if approved: {{count}}', done: { approved: 'Approved.', refused: 'Refused.' } },
   staff: { add: 'Add a person', name: 'Name', firstName: 'First name', lastName: 'Last name', email: 'Email (must end in @example.com)', job: 'Job', department: 'Department', manager: 'Manager', startDate: 'First day at work', annual: 'Annual days', carried: 'Carried days', sick: 'Sick days', left: 'Annual days left', edit: 'Edit', inactive: 'Left the company', deactivate: 'Mark as left', reactivate: 'Mark as working here', search: 'Find a person', sure: 'Mark this person as having left?' },
   activity: { title: 'Activity', intro: 'Who changed what, newest first.', none: 'Nothing yet.', leave_requested: 'asked for leave', leave_approved: 'approved leave', leave_refused: 'refused leave', leave_cancelled: 'cancelled leave', staff_added: 'added a person', staff_changed: 'changed a person', policy_changed: 'changed a company rule' },
+  assistant: {
+    intro: 'Ask about company rules or your own leave.', notice: 'Your question, the company rules and today’s date go to an AI. Your records do not. It can make mistakes, so check the answer.', off: 'The assistant is not available right now. Every other page still works.',
+    you: 'You', label: 'Your question', ask: 'Ask', thinking: 'Thinking… this can take up to a minute.', examples: 'Example questions', source: 'Source: {{page}}',
+    example1: 'How many leave days do I have left?', example2: 'Can I carry over unused days?', example3: 'Who is away from 14 to 18 December 2026?', example4: 'I want leave from 8 to 10 February 2027.',
+    unknown: 'I couldn’t find this in the company rules. Please ask HR.', none: 'I can only help with company rules and your own leave.', dates_prepare_leave: 'Which dates? For example: “I want leave from 8 to 10 February 2027.”', dates_who_is_away: 'Which dates? For example: “Who is away from 14 to 18 December 2026?”',
+    draft: 'Draft request', check: 'Check the dates. Nothing is sent until you click.', form: 'Use the form instead',
+  },
   notFound: 'This page does not exist.',
   error: {
-    unreachable: 'Agorana HR can’t be reached. Please try again.', not_found: 'Not found.', forbidden: 'You are not allowed to do this.', bad_input: 'Some of the information is missing or not valid.',
+    assistant_off: 'The assistant is not available.', assistant_down: 'The assistant can’t answer right now. You can still use the other pages.', assistant_limit: 'You have used all your questions for this demo.', assistant_busy: 'The assistant has reached its limit for today.', unreachable: 'Agorana HR can’t be reached. Please try again.', not_found: 'Not found.', forbidden: 'You are not allowed to do this.', bad_input: 'Some of the information is missing or not valid.',
     server: 'Something went wrong. Please try again.', too_many: 'Too many tries. Please wait a few minutes.', session_ended: 'Your demo has ended. Please start again.', demo_full: 'The demo is full today. Please come back tomorrow.',
     end_before_start: 'The last day is before the first day.', annual_future: 'Annual leave must start tomorrow or later.', sick_too_old: 'Sick leave can start up to {{days}} days ago.', too_far: 'That date is too far away.', year_not_ready: 'The official holidays for that year are not in the app yet.', two_years: 'Make one request for each year.',
     no_working_days: 'There are no working days in those dates.', overlap: 'You already have leave from {{start}} to {{end}}.', not_enough: 'This needs {{days}} days, but you have {{left}} left.', own_request: 'You cannot decide your own request.',
@@ -38,7 +45,7 @@ const en = {
 const fr = {
   demo: 'Démo : Astrale Soft est une entreprise fictive. N’utilisez que des informations inventées. Tout est effacé chaque nuit.',
   loading: 'Chargement…', retry: 'Réessayer', close: 'Fermer', save: 'Enregistrer', cancel: 'Annuler', saved: 'Enregistré.',
-  nav: { home: 'Accueil', leave: 'Mes congés', team: 'Équipe', rules: 'Règles', approvals: 'À décider', staff: 'Personnel', activity: 'Activité' },
+  nav: { home: 'Accueil', leave: 'Mes congés', team: 'Équipe', rules: 'Règles', assistant: 'Assistant', approvals: 'À décider', staff: 'Personnel', activity: 'Activité' },
   role: { employee: 'Employé', manager: 'Responsable', hr: 'RH', viewAs: 'Voir comme' },
   start: {
     title: 'Une application RH simple pour une petite entreprise', intro: 'Choisissez qui vous voulez être. Vous recevez votre propre copie de l’entreprise et vous pouvez changer de personne à tout moment.',
@@ -58,9 +65,16 @@ const fr = {
   approvals: { none: 'Rien à décider. Tout est fait !', approve: 'Accepter', refuse: 'Refuser', comment: 'Commentaire (facultatif)', left: 'Jours restants si accepté : {{count}}', done: { approved: 'Accepté.', refused: 'Refusé.' } },
   staff: { add: 'Ajouter une personne', name: 'Nom', firstName: 'Prénom', lastName: 'Nom de famille', email: 'E-mail (doit finir par @example.com)', job: 'Poste', department: 'Service', manager: 'Responsable', startDate: 'Premier jour de travail', annual: 'Jours annuels', carried: 'Jours reportés', sick: 'Jours maladie', left: 'Jours annuels restants', edit: 'Modifier', inactive: 'A quitté l’entreprise', deactivate: 'Marquer comme parti', reactivate: 'Marquer comme présent', search: 'Trouver une personne', sure: 'Marquer cette personne comme partie ?' },
   activity: { title: 'Activité', intro: 'Qui a changé quoi, du plus récent au plus ancien.', none: 'Rien pour le moment.', leave_requested: 'a demandé un congé', leave_approved: 'a accepté un congé', leave_refused: 'a refusé un congé', leave_cancelled: 'a annulé un congé', staff_added: 'a ajouté une personne', staff_changed: 'a modifié une personne', policy_changed: 'a modifié une règle' },
+  assistant: {
+    intro: 'Posez une question sur les règles ou sur vos congés.', notice: 'Votre question, les règles et la date du jour sont envoyées à une IA. Pas vos données. Elle peut se tromper : vérifiez la réponse.', off: 'L’assistant n’est pas disponible. Toutes les autres pages fonctionnent.',
+    you: 'Vous', label: 'Votre question', ask: 'Demander', thinking: 'Réflexion… cela peut prendre une minute.', examples: 'Exemples de questions', source: 'Source : {{page}}',
+    example1: 'Combien de jours de congé me reste-t-il ?', example2: 'Puis-je reporter des jours non utilisés ?', example3: 'Qui est absent du 14 au 18 décembre 2026 ?', example4: 'Je veux un congé du 8 au 10 février 2027.',
+    unknown: 'Je n’ai pas trouvé cela dans les règles. Demandez aux RH.', none: 'Je peux seulement aider sur les règles et vos propres congés.', dates_prepare_leave: 'Quelles dates ? Par exemple : « Je veux un congé du 8 au 10 février 2027. »', dates_who_is_away: 'Quelles dates ? Par exemple : « Qui est absent du 14 au 18 décembre 2026 ? »',
+    draft: 'Brouillon de demande', check: 'Vérifiez les dates. Rien n’est envoyé avant votre clic.', form: 'Utiliser le formulaire',
+  },
   notFound: 'Cette page n’existe pas.',
   error: {
-    unreachable: 'Agorana HR est injoignable. Veuillez réessayer.', not_found: 'Introuvable.', forbidden: 'Vous n’avez pas le droit de faire cela.', bad_input: 'Des informations manquent ou ne sont pas valides.',
+    assistant_off: 'L’assistant n’est pas disponible.', assistant_down: 'L’assistant ne peut pas répondre. Les autres pages fonctionnent.', assistant_limit: 'Vous avez utilisé toutes vos questions pour cette démo.', assistant_busy: 'L’assistant a atteint sa limite du jour.', unreachable: 'Agorana HR est injoignable. Veuillez réessayer.', not_found: 'Introuvable.', forbidden: 'Vous n’avez pas le droit de faire cela.', bad_input: 'Des informations manquent ou ne sont pas valides.',
     server: 'Une erreur est survenue. Veuillez réessayer.', too_many: 'Trop d’essais. Attendez quelques minutes.', session_ended: 'Votre démo est terminée. Veuillez recommencer.', demo_full: 'La démo est complète aujourd’hui. Revenez demain.',
     end_before_start: 'Le dernier jour est avant le premier.', annual_future: 'Un congé annuel doit commencer demain ou plus tard.', sick_too_old: 'Un congé maladie peut commencer il y a {{days}} jours au plus.', too_far: 'Cette date est trop lointaine.', year_not_ready: 'Les jours fériés officiels de cette année ne sont pas encore dans l’application.', two_years: 'Faites une demande par année.',
     no_working_days: 'Il n’y a aucun jour ouvré dans ces dates.', overlap: 'Vous avez déjà un congé du {{start}} au {{end}}.', not_enough: 'Il faut {{days}} jours, mais il vous en reste {{left}}.', own_request: 'Vous ne pouvez pas décider de votre propre demande.',

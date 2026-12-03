@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router'
 import { useLoad, useSession } from '../session.jsx'
 import { Dialog, Field, Loaded, Problem, useAction } from '../ui.jsx'
 
@@ -10,6 +11,11 @@ export default function Rules() {
   const { me } = useSession()
   const load = useLoad(`/policies?lang=${i18n.language}`)
   const [search, setSearch] = useState('')
+  const { hash } = useLocation()
+  // Links from the assistant point at one rule page.
+  useEffect(() => {
+    if (load.data && hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [load.data, hash])
   const [editing, setEditing] = useState(null)
   const wanted = plain(search.trim())
   return (

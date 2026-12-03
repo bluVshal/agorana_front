@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { Activity, Staff } from './pages/Hr.jsx'
+import Assistant from './pages/Assistant.jsx'
 import Approvals from './pages/Approvals.jsx'
 import { Home, Leave, Team } from './pages/Everyone.jsx'
 import Rules from './pages/Rules.jsx'
@@ -35,7 +36,7 @@ function Layout() {
     navigate('/')
   })
   const links = me && [
-    ['/', 'home'], ['/leave', 'leave'], ['/team', 'team'], ['/rules', 'rules'],
+    ['/', 'home'], ['/leave', 'leave'], ['/team', 'team'], ['/rules', 'rules'], ['/assistant', 'assistant'],
     ...(me.role !== 'employee' ? [['/approvals', 'approvals']] : []),
     ...(me.role === 'hr' ? [['/staff', 'staff'], ['/activity', 'activity']] : []),
   ]
@@ -94,6 +95,7 @@ export default function App() {
         <Route path="leave" element={<Leave />} />
         <Route path="team" element={<Team />} />
         <Route path="rules" element={<Rules />} />
+        <Route path="assistant" element={<Assistant />} />
         <Route path="approvals" element={<Only roles={['manager', 'hr']}><Approvals /></Only>} />
         <Route path="staff" element={<Only roles={['hr']}><Staff /></Only>} />
         <Route path="activity" element={<Only roles={['hr']}><Activity /></Only>} />
