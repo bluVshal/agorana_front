@@ -12,7 +12,21 @@ export default function Assistant() {
     <>
       <h1>{t('nav.assistant')}</h1>
       <p className="muted">{t('assistant.intro')}</p>
-      <Loaded of={status}>{({ available }) => (available ? <Chat /> : <p className="note">{t('assistant.off')}</p>)}</Loaded>
+      <Loaded of={status}>{({ available }) => (available ? <Chat /> : <Video />)}</Loaded>
+    </>
+  )
+}
+
+/** Shown online, where no AI runs. */
+function Video() {
+  const { t } = useTranslation()
+  return (
+    <>
+      <p className="note">{t('assistant.off')}</p>
+      <video className="demo-video" controls muted playsInline preload="metadata" poster="/assistant-demo.png" width="1280" height="800" src="/assistant-demo.webm" aria-label={t('assistant.video')}>
+        <a href="/assistant-demo.webm">{t('assistant.video')}</a>
+      </video>
+      <p className="muted">{t('assistant.videoText')}</p>
     </>
   )
 }
