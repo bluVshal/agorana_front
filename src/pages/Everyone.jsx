@@ -147,9 +147,9 @@ export function Team() {
       <h1>{t('team.title')}</h1>
       <p className="muted">{t('team.intro', { dept: me.department })}</p>
       <div className="row">
-        <button type="button" className="button quiet" onClick={() => move(-1)} aria-label={t('team.prev')}>←</button>
+        <button type="button" className="button quiet still" onClick={() => move(-1)} aria-label={t('team.prev')}>←</button>
         <strong className="month" aria-live="polite">{month(isoDay(start))}</strong>
-        <button type="button" className="button quiet" onClick={() => move(1)} aria-label={t('team.next')}>→</button>
+        <button type="button" className="button quiet still" onClick={() => move(1)} aria-label={t('team.next')}>→</button>
       </div>
       <Loaded of={load}>
         {({ away, holidays }) => {
