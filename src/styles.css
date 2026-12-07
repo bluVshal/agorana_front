@@ -27,7 +27,11 @@ main { padding-block: 1.75rem 4rem; } .start { padding-top: 1.5rem; }
 .big { font-size: 1.7rem; font-weight: 700; color: var(--deep); }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; } .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; } .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; } .pair > *, .three > * { min-width: 0; }
 h2:not(:first-child) { margin-top: 1.5rem; }
-.list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; } .rule { margin-bottom: 1rem; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; } .rule { margin-bottom: 1rem; overflow: hidden; }
+/* Rule cards: solid title bar that fades into the card above the section headings. */
+.rule-head { position: relative; margin: -1.1rem -1.25rem 1.5rem; padding: .85rem 1.25rem; background: var(--deep); color: #fff; }
+.rule-head::after { content: ''; position: absolute; inset: 100% 0 auto; height: 1.5rem; background: linear-gradient(var(--deep), var(--paper)); pointer-events: none; }
+.rule-head h2 { margin: 0; } .rule-head .link { color: #fff; }
 .field { display: grid; gap: .25rem; margin-bottom: .9rem; align-content: start; } .field > span { font-weight: 600; font-size: .95rem; }
 input, select, textarea { font: inherit; color: var(--ink); width: 100%; min-width: 0; padding: .55rem .7rem; border: 1px solid #8da1a4; border-radius: 9px; background: #fff; } input:disabled { background: #edf1f1; }
 fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 .9rem; padding: .9rem; min-width: 0; }

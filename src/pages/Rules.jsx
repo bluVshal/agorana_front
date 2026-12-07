@@ -30,7 +30,7 @@ export default function Rules() {
           if (!shown.length) return <p className="muted">{t('rules.none')}</p>
           return shown.map((p) => (
             <article key={p.slug} id={p.slug} className="panel rule">
-              <div className="row between">
+              <div className="row between rule-head">
                 <h2>{p.title}</h2>
                 {me.role === 'hr' && <button type="button" className="link" onClick={() => setEditing(p)}>{t('rules.edit')}<span className="hidden"> {p.title}</span></button>}
               </div>
